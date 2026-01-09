@@ -3,8 +3,8 @@ import time
 import validator
 
 
-choices=["rock","paper","scissors"]
-counter=["paper","scissors","rock"]
+choices=["rock","paper","scissors"]# list of possible choices
+counter=["paper","scissors","rock"]# list of counters to each choice, related by index
 
 player_score=0
 computer_score=0
@@ -18,12 +18,24 @@ def get_rounds():
     else:
         return int(rounds)
 
+def get_choice():
+    try:
+        choice=str(input("Select your choice: ").lower())
+        if choice not in choices:
+            raise ValueError
+    except ValueError:
+        print("please enter a valid choice")
+        get_choice()
+    else:
+        return choice
+
+
 rounds=get_rounds()
 
 for i in range(rounds):
     print("\nRock\nPaper\nScissors")
     time.sleep(1)
-    player_choice=input("Select your choice: ").lower()
+    player_choice=get_choice()
     computer_choice_num=random.randint(0,2)
     computer_choice=choices[computer_choice_num]
     time.sleep(1)
