@@ -1,5 +1,6 @@
 import random
 import time
+import validator
 
 
 choices=["rock","paper","scissors"]
@@ -8,12 +9,19 @@ counter=["paper","scissors","rock"]
 player_score=0
 computer_score=0
 
-rounds=int(input("How many rounds would you like to play?"))
-time.sleep(1)
+def get_rounds():
+    try:
+        rounds=int(input("How many rounds would you like to play?"))
+    except ValueError:
+        print("you must enter an integer")
+        get_rounds()
+    else:
+        return int(rounds)
+
+rounds=get_rounds()
+
 for i in range(rounds):
-    print("\nRock")
-    print("Paper")
-    print("Scissors")
+    print("\nRock\nPaper\nScissors")
     time.sleep(1)
     player_choice=input("Select your choice: ").lower()
     computer_choice_num=random.randint(0,2)
