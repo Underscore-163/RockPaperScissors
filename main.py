@@ -1,0 +1,47 @@
+import random
+import time
+
+
+choices=["rock","paper","scissors"]
+counter=["paper","scissors","rock"]
+
+player_score=0
+computer_score=0
+
+rounds=int(input("How many rounds would you like to play?"))
+time.sleep(1)
+for i in range(rounds):
+    print("\nRock")
+    print("Paper")
+    print("Scissors")
+    time.sleep(1)
+    player_choice=input("Select your choice: ").lower()
+    computer_choice_num=random.randint(0,2)
+    computer_choice=choices[computer_choice_num]
+    time.sleep(1)
+    print("\ncomputer chose",computer_choice,"\n")
+    time.sleep(1)
+    if player_choice==computer_choice:
+        print("Draw")
+    elif counter.index(player_choice)==computer_choice_num:
+        print("You win")
+        player_score+=1
+    else:
+        print("You lose")
+        computer_score+=1
+    time.sleep(1)
+    print("\nPlayer score:",player_score)
+    print("Computer score:",computer_score)
+
+time.sleep(1)
+print(f"\n\nfinal scores:\n",
+      f"Player: {player_score}\n",
+      f"Computer: {computer_score}\n\n",)
+
+time.sleep(1)
+if player_score>computer_score:
+    print("Player wins")
+elif computer_score>player_score:
+    print("Computer wins")
+else:
+    print("Draw!")
